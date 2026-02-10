@@ -191,6 +191,7 @@ body.broker {
   cursor: pointer;
   border: none;
   transition: background 0.2s, box-shadow 0.2s;
+  text-decoration: none;
 }
 
 .broker-btn-primary {
