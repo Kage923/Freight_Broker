@@ -23,8 +23,19 @@ npm install
 npm run dev
 ```
 
-- **Broker:** open http://localhost:3000 — create a load, copy the driver link. Use **Track loads** (or `/track.html`) to see all loads and, for each load, status plus GPS events (link opened, pickup confirmed, delivery confirmed) on a map.
-- **Driver:** open the link (same device or phone). Allow location when prompted. Confirm pickup when at pickup, then confirm delivery when at delivery.
+### Firebase auth (broker portal)
+
+Broker pages (Dashboard, Create Load, Active Loads) require sign-in with **email/password** via Firebase Auth.
+
+1. In [Firebase Console](https://console.firebase.google.com/) create a project (or use an existing one).
+2. Enable **Authentication** → **Sign-in method** → **Email/Password** (enable and save).
+3. In **Project settings** → **General** → **Your apps**, add a web app if needed and copy the config object.
+4. Edit **`public/firebase-config.js`** and replace the placeholder values with your project’s `apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`.
+
+After that, visiting any broker page will redirect to the sign-in screen. Use **Create account** to register, then **Sign in**. The driver link flow stays **login-free** for drivers.
+
+- **Broker:** open http://localhost:3000/dashboard.html (or index/track); sign in, then create loads and copy driver links.
+- **Driver:** open the secure link (no login). Allow location when prompted; confirm pickup and delivery at the right locations.
 
 ## Environment
 

@@ -50,11 +50,12 @@
         <a href="#">Admin ▾</a>
       </nav>
     </div>
-    <div class="broker-header-right">
+    <div class="broker-header-right" id="brokerHeaderRight">
       <div class="broker-user">
-        <div class="broker-avatar">JS</div>
-        <span>John Smith | Broker</span>
+        <div class="broker-avatar" id="brokerAvatar">—</div>
+        <span id="brokerUserEmail">…</span>
       </div>
+      <a href="#" id="brokerLogout" class="broker-btn-logout" style="display: none;">Log out</a>
     </div>
   </header>
 
@@ -69,6 +70,28 @@
       </main>
     </div>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    document.body.style.display = 'none';
+    VeloAuth.requireAuth(function (user) {
+      document.body.style.display = '';
+      if (user) {
+        var email = user.email || 'Broker';
+        document.getElementById('brokerUserEmail').textContent = email + ' | Broker';
+        document.getElementById('brokerAvatar').textContent = email.charAt(0).toUpperCase();
+        var logout = document.getElementById('brokerLogout');
+        logout.style.display = 'inline-block';
+        logout.href = 'login.html';
+        logout.onclick = function (e) {
+          e.preventDefault();
+          VeloAuth.signOut().then(function () { window.location.href = 'login.html'; });
+        };
+      }
+    });
+  </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="track.js"></script>
 </body>

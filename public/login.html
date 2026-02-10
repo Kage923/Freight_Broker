@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in — Freight Broker</title>
+  <link rel="stylesheet" href="css/broker.css" />
+  <style>
+    .auth-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
+    .auth-card { width: 100%; max-width: 400px; }
+    .auth-tabs { display: flex; margin-bottom: 1rem; border-bottom: 1px solid var(--broker-border); }
+    .auth-tab { padding: 0.75rem 1rem; font-weight: 500; cursor: pointer; color: var(--broker-text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .auth-tab.active { color: var(--broker-blue); border-bottom-color: var(--broker-blue); }
+    .auth-panel { display: none; padding-top: 0.5rem; }
+    .auth-panel.active { display: block; }
+    .auth-page .broker-form-row { grid-template-columns: 1fr; }
+    .auth-page .broker-form-row label { margin-bottom: 0.25rem; }
+    .auth-error { font-size: 0.9rem; color: #c53030; margin-top: 0.75rem; }
+    .auth-config-warning { background: #fefcbf; border: 1px solid #d69e2e; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body class="broker">
+  <div class="auth-page">
+    <a href="dashboard.html" class="broker-logo" style="margin-bottom: 1.5rem;">VELO</a>
+    <div class="auth-card broker-card">
+      <h2 class="broker-section-title">Sign in</h2>
+      <div id="configWarning" class="auth-config-warning" style="display: none;">
+        Firebase isn’t configured. Edit <code>public/firebase-config.js</code> with your project config from Firebase Console.
+      </div>
+      <div class="auth-tabs">
+        <span class="auth-tab active" data-tab="signin">Sign in</span>
+        <span class="auth-tab" data-tab="signup">Create account</span>
+      </div>
+      <div id="panelSignIn" class="auth-panel active">
+        <form id="formSignIn">
+          <div class="broker-form-row">
+            <label for="signinEmail">Email</label>
+            <input type="email" id="signinEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="broker-form-row">
+            <label for="signinPassword">Password</label>
+            <input type="password" id="signinPassword" required placeholder="••••••••" />
+          </div>
+          <p id="signinError" class="auth-error" style="display: none;"></p>
+          <button type="submit" class="broker-btn broker-btn-primary" style="width: 100%; margin-top: 0.5rem;">Sign in</button>
+        </form>
+      </div>
+      <div id="panelSignUp" class="auth-panel">
+        <form id="formSignUp">
+          <div class="broker-form-row">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="broker-form-row">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" required minlength="6" placeholder="At least 6 characters" />
+          </div>
+          <p id="signupError" class="auth-error" style="display: none;"></p>
+          <button type="submit" class="broker-btn broker-btn-primary" style="width: 100%; margin-top: 0.5rem;">Create account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
