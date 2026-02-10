@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Active Loads — Freight Broker</title>
+  <link rel="stylesheet" href="css/broker.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    .layout { display: flex; flex-direction: column; height: 100vh; }
+    .broker-main.flex { flex: 1; display: flex; min-height: 0; padding: 0; max-width: none; }
+    .track-sidebar {
+      width: 320px; border-right: 1px solid var(--broker-border);
+      overflow-y: auto; padding: 1rem; background: var(--broker-white);
+    }
+    .load-card {
+      background: var(--broker-bg);
+      border: 1px solid var(--broker-border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .load-card:hover { border-color: var(--broker-blue); }
+    .load-card.active { border-color: var(--broker-blue); box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.2); }
+    .load-card .id { font-size: 0.8rem; color: var(--broker-text-muted); font-family: monospace; }
+    .load-card .status { font-size: 0.85rem; margin-top: 0.25rem; }
+    .track-detail {
+      flex: 1; overflow-y: auto; padding: 1.5rem 2rem; background: var(--broker-bg);
+    }
+    .detail-placeholder { color: var(--broker-text-muted); padding: 2rem; text-align: center; }
+    .timeline { margin: 1rem 0; }
+    .timeline-item { display: flex; gap: 1rem; margin-bottom: 0.75rem; font-size: 0.9rem; }
+    .timeline-item .when { color: var(--broker-text-muted); min-width: 10rem; }
+    .timeline-item .label { font-weight: 500; }
+    .timeline-item .loc { color: var(--broker-text-muted); font-size: 0.85rem; }
+    #map { height: 280px; border-radius: 10px; border: 1px solid var(--broker-border); margin-top: 1rem; background: var(--broker-white); }
+    .track-detail h2 { font-size: 1.1rem; margin: 0 0 0.5rem; color: var(--broker-text); }
+    .track-detail .meta { font-size: 0.85rem; color: var(--broker-text-muted); margin-bottom: 1rem; }
+  </style>
+</head>
+<body class="broker">
+  <header class="broker-header">
+    <div class="broker-header-left">
+      <a href="dashboard.html" class="broker-logo">VELO</a>
+      <nav class="broker-nav">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="track.html" class="active">Active Loads</a>
+        <a href="#">Admin ▾</a>
+      </nav>
+    </div>
+    <div class="broker-header-right">
+      <div class="broker-user">
+        <div class="broker-avatar">JS</div>
+        <span>John Smith | Broker</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="broker-main flex">
+      <aside class="track-sidebar">
+        <div id="loadList">Loading…</div>
+      </aside>
+      <main class="track-detail">
+        <div id="detailPlaceholder" class="detail-placeholder">Select a load to see the proof trail: when the link was opened and when pickup and delivery were confirmed (with location).</div>
+        <div id="detailPanel" style="display: none;"></div>
+      </main>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="track.js"></script>
+</body>
+</html>

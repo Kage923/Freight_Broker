@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — Freight Broker</title>
+  <link rel="stylesheet" href="css/broker.css" />
+</head>
+<body class="broker">
+  <header class="broker-header">
+    <div class="broker-header-left">
+      <a href="dashboard.html" class="broker-logo">VELO</a>
+      <nav class="broker-nav">
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="track.html">Active Loads</a>
+        <a href="#">Admin ▾</a>
+      </nav>
+    </div>
+    <div class="broker-header-right">
+      <div class="broker-user">
+        <div class="broker-avatar">JS</div>
+        <span>John Smith | Broker</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="broker-main">
+    <h1 class="broker-page-title">Dashboard</h1>
+    <p class="broker-tagline">Secure, traceable loads. Proof at open, pickup, and delivery—no full-time tracking. Everyone stays accountable and transparent.</p>
+
+    <div class="broker-stats" id="stats">
+      <div class="broker-stat-card">
+        <div class="value" id="statTotal">—</div>
+        <div class="label">Total Loads</div>
+      </div>
+      <div class="broker-stat-card">
+        <div class="value" id="statActive">—</div>
+        <div class="label">Active</div>
+      </div>
+      <div class="broker-stat-card">
+        <div class="value" id="statDelivered">—</div>
+        <div class="label">Delivered</div>
+      </div>
+    </div>
+
+    <div class="broker-card">
+      <h2 class="broker-section-title">Recent Loads</h2>
+      <div id="recentLoads">
+        <p style="color: var(--broker-text-muted);">Loading…</p>
+      </div>
+      <p style="margin-top: 1rem;">
+        <a href="index.html" class="broker-btn broker-btn-primary">Create New Load</a>
+      </p>
+    </div>
+  </main>
+  <script src="dashboard.js"></script>
+</body>
+</html>

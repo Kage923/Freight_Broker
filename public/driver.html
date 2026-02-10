@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Confirm load</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --border: #2d3a4d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --success: #3fb950;
+      --error: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      padding: 1.5rem;
+      line-height: 1.5;
+    }
+    .container { max-width: 420px; margin: 0 auto; }
+    h1 { font-size: 1.35rem; font-weight: 600; margin: 0 0 0.5rem; }
+    .load-info {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .load-info p { margin: 0.35rem 0; color: var(--muted); }
+    .load-info strong { color: var(--text); }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      margin: 0.75rem 0;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:not(:disabled):hover { filter: brightness(1.1); }
+    .btn-success { background: var(--success); color: #fff; }
+    .message {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin: 0.75rem 0;
+      font-size: 0.9rem;
+    }
+    .message.success { background: rgba(63, 185, 80, 0.15); color: var(--success); border: 1px solid var(--success); }
+    .message.error { background: rgba(248, 81, 73, 0.15); color: var(--error); border: 1px solid var(--error); }
+    .message.info { background: rgba(88, 166, 255, 0.1); color: var(--accent); border: 1px solid var(--accent); }
+    .status { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    .driver-tagline { font-size: 0.9rem; color: var(--muted); margin: 0 0 1rem; line-height: 1.45; }
+    #loading { text-align: center; padding: 2rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="loading">Loading…</div>
+    <div id="app" style="display: none;">
+      <h1>Load confirmation</h1>
+      <p class="driver-tagline">Your location is only used to verify pickup and delivery—we don’t track you in between. This creates a transparent record for the broker.</p>
+      <div class="load-info" id="loadInfo"></div>
+      <div id="message"></div>
+      <button type="button" class="btn btn-primary" id="btnPickup" disabled>Confirm pickup</button>
+      <button type="button" class="btn btn-success" id="btnDelivery" disabled>Confirm delivery</button>
+      <p class="status" id="status"></p>
+    </div>
+    <div id="invalid" style="display: none;">
+      <p class="message error">This link is invalid or has expired.</p>
+    </div>
+  </div>
+  <script src="driver.js"></script>
+</body>
+</html>
